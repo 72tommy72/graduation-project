@@ -1,0 +1,58 @@
+202 patients  (anemic 84, not anemic 118)  WHO label: Hgb<13 men, <12 women
+
+=== Pooled, 5x repeated 5-fold CV (mean over repeats) ===
+accuracy 0.818 (+-0.006)  sensitivity 0.829  specificity 0.810  AUC 0.893
+confusion matrix (rows = truth, cols = predicted; averaged over repeats):
+                 pred NOT anemic   pred ANEMIC
+  truth NOT anemic      95.6             22.4
+  truth ANEMIC          14.4             69.6
+
+=== Per country (same predictions) ===
+India                              acc 0.726  sens 0.882  spec 0.333  AUC 0.725   (TN 9 FP 18 FN 8 TP 60)
+Italy                              acc 0.897  sens 0.562  spec 0.956  AUC 0.906   (TN 87 FP 4 FN 7 TP 9)
+
+=== Train on one country, test on the other ===
+train India -> test Italy          acc 0.729  sens 0.938  spec 0.692  AUC 0.930   (TN 63 FP 28 FN 1 TP 15)
+train Italy -> test India          acc 0.537  sens 0.397  spec 0.889  AUC 0.777   (TN 24 FP 3 FN 41 TP 27)
+
+=== Misclassified patients: 37 of 202 (18.3%) ===
+  patient         error   hgb sex  age  prob_anemic
+ India_11   FALSE ALARM 13.20   M   38        0.896
+ India_24   FALSE ALARM 13.40   F   23        0.524
+ India_27   FALSE ALARM 12.20   F   48        0.930
+ India_47   FALSE ALARM 14.30   M   29        0.504
+ India_48   FALSE ALARM 13.60   M   39        0.769
+ India_54   FALSE ALARM 15.50   M   45        0.937
+ India_65   FALSE ALARM 13.80   M   32        0.599
+ India_66   FALSE ALARM 13.80   M   21        0.693
+ India_67   FALSE ALARM 14.00   M   20        0.683
+ India_69   FALSE ALARM 17.10   M   21        0.591
+ India_73   FALSE ALARM 12.30   F   50        0.843
+ India_75   FALSE ALARM 12.20   F   37        0.839
+ India_83   FALSE ALARM 13.70   M   21        0.896
+ India_87   FALSE ALARM 13.70   M   24        0.564
+ India_88   FALSE ALARM 14.20   M   23        0.567
+ India_89   FALSE ALARM 13.70   M   23        0.818
+ India_92   FALSE ALARM 13.70   F   55        0.915
+ India_95   FALSE ALARM 12.40   F   32        0.519
+ Italy_15   FALSE ALARM 13.30   F   86        0.729
+ Italy_46   FALSE ALARM 14.10   M   58        0.911
+ Italy_68   FALSE ALARM 15.50   M   55        0.678
+ Italy_85   FALSE ALARM 12.40   F   42        0.686
+  India_1 MISSED anemia 12.20   M   29        0.234
+ India_17 MISSED anemia 11.50   M   57        0.334
+ India_18 MISSED anemia 10.10   M   32        0.217
+ India_29 MISSED anemia 12.40   M   21        0.370
+ India_30 MISSED anemia 11.20   M   21        0.441
+ India_43 MISSED anemia 12.60   M   32        0.414
+  India_5 MISSED anemia  7.80   F   29        0.416
+ India_81 MISSED anemia 11.00   F   25        0.415
+Italy_105 MISSED anemia  7.00   F   26        0.460
+ Italy_14 MISSED anemia 11.40   F   65        0.491
+ Italy_17 MISSED anemia 11.00   M   78        0.171
+ Italy_18 MISSED anemia 11.75   F   77        0.092
+ Italy_23 MISSED anemia  9.60   M   57        0.359
+ Italy_27 MISSED anemia  9.35   M   59        0.466
+ Italy_74 MISSED anemia 12.90   M   48        0.362
+
+saved results/predictions_gt.csv and results/misclassified_gt.csv   (total 16s)

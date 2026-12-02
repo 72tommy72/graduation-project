@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/.venv
+**/.env
+**/dist
+.git
+**/*.log
+backend/tests
+backend/docs
+backend/coverage
+frontend/.env*
+backend/.env*

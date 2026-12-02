@@ -1,0 +1,64 @@
+{
+  "name": "anemia-detection-api",
+  "version": "2.3.0",
+  "description": "REST API for an anemia screening app: accounts, health profiles and eye-image (conjunctiva) analysis through Roboflow models.",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js | pino-pretty",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "node scripts/migrate-v2.js",
+    "db:seed": "node scripts/seed-dev.js",
+    "admin:grant": "node scripts/make-admin.js",
+    "model:check": "node scripts/check-models.js"
+  },
+  "keywords": [
+    "anemia",
+    "health",
+    "express",
+    "mongodb",
+    "rest-api"
+  ],
+  "author": "Mohamed Hatem",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.2",
+    "multer": "^2.4.0",
+    "nodemailer": "^10.0.14",
+    "pino": "^10.3.1",
+    "pino-http": "^11.0.0",
+    "sharp": "^0.35.5",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.0.1",
+    "eslint": "^10.11.0",
+    "globals": "^17.12.0",
+    "mongodb-memory-server": "^11.3.0",
+    "pino-pretty": "^13.1.3",
+    "prettier": "^3.9.9",
+    "supertest": "^7.3.0",
+    "vitest": "^5.0.1"
+  }
+}

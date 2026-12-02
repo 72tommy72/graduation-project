@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+
+/* App styles. They sit before the utilities so a utility class can still override them. */
+html, body { margin: 0; padding: 0; }
+.material-symbols-outlined { overflow: hidden; max-width: 1.5em; white-space: nowrap; }
+
+/* Selectable cards and chips (health profile) */
+[data-choice] { cursor: pointer; border: 2px solid transparent; }
+[data-choice][aria-pressed="true"] { background: #ffd9df !important; border-color: #630e2b; color: #630e2b !important; font-weight: 600; }
+[data-choice][aria-pressed="true"] span { color: #630e2b !important; }
+[data-choice]:focus-visible { outline: 2px solid #630e2b; outline-offset: 2px; }
+
+button:disabled { cursor: not-allowed; }
+
+/* Arabic: letter spacing breaks the joined letters. Typed text keeps its own direction. */
+[dir='rtl'] *:not(.material-symbols-outlined) { letter-spacing: normal !important; }
+[dir='rtl'] input, [dir='rtl'] textarea { unicode-bidi: plaintext; text-align: right; }
+
+@media print {
+  aside, header, nav, #toasts, .no-print { display: none !important; }
+  .app-content { padding: 0 !important; }
+}
+
+/* Language cards on the edit-profile page */
+label[data-lang] { border: 2px solid transparent; background: #fff; }
+label[data-lang]:has(input:checked) { border-color: #630e2b; background: #ffd9df; }
+label[data-lang]:has(input:focus-visible) { outline: 2px solid #630e2b; outline-offset: 2px; }
+[data-dot] { background: #eae7e8; }
+label[data-lang]:has(input:checked) [data-dot] { background: #630e2b; box-shadow: inset 0 0 0 4px #fff; }
+
+/* Password rules: grey until met, then green (overrides the mockup's fixed colours). */
+[data-rule],
+[data-rule] * { color: #6b6b6b !important; }
+[data-rule].rule-met,
+[data-rule].rule-met * { color: #1f7a4d !important; }
+
+@tailwind utilities;

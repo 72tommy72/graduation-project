@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, test & audit (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Cache MongoDB test binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:coverage
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Upload coverage report
+        if: matrix.node == 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+
+  docker:
+    name: Docker image builds and becomes healthy
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t anemia-api:ci .
+
+      - name: Start MongoDB + API and wait for /ready
+        run: |
+          docker network create ci
+          docker run -d --name mongo --network ci mongo:8
+          docker run -d --name api --network ci -p 3000:3000 \
+            -e MONGODB_URI=mongodb://mongo:27017/ci \
+            -e JWT_ACCESS_SECRET=ci-secret-ci-secret-ci-secret-ci-secret-1 \
+            -e NODE_ENV=production -e PUBLIC_BASE_URL=http://127.0.0.1:3000 \
+            -e SMTP_USER=ci@example.com -e SMTP_PASS=unused \
+            anemia-api:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ready; then exit 0; fi
+            sleep 2
+          done
+          docker logs api
+          exit 1

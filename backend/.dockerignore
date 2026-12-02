@@ -1,0 +1,18 @@
+# Keep secrets, local deps and dev files out of the image and the build context.
+.env
+.env.*
+!.env.example
+node_modules
+coverage
+.git
+.github
+tests
+docs
+*.md
+.vscode
+.idea
+npm-debug.log*
+Dockerfile
+docker-compose.yml
+vercel.json
+api

@@ -1,0 +1,9 @@
+# The saved models were created with scikit-learn 1.7.2 and do not load with newer releases.
+# Python 3.10 - 3.13.
+scikit-learn==1.7.2
+numpy>=2.0,<2.4
+scipy>=1.14,<1.17
+opencv-python-headless>=4.10,<5
+pandas>=2.2,<3
+joblib>=1.4,<2
+openpyxl>=3.1,<4

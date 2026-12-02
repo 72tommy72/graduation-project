@@ -1,0 +1,35 @@
+# Local development stack: API + MongoDB.
+#   cp .env.example .env   # fill in the values you need
+#   docker compose up --build
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # Overrides for the containerised setup (the API talks to the mongo service by name).
+      MONGODB_URI: mongodb://mongo:27017/anemia
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    # Bound to localhost only: the database is not reachable from other machines.
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  mongo_data:

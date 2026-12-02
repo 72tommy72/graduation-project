@@ -1,0 +1,11 @@
+anemia_fix4 - replaces fix3
+Pipeline: segment conjunctiva -> remove glare/dark/edge -> 14 colour features (Lab a*/L*/b*, RGB chromaticity, grey-world and skin/sclera-reference colour-constancy ratios) -> logistic regression (C=0.3) -> anemia probability.
+Photo-only input. Default threshold 0.4 = screening (catches more anemic patients, more false alarms). Use --thr 0.5 for balanced.
+
+Setup:   pip install opencv-python-headless scikit-learn pandas joblib numpy scipy openpyxl
+Evaluate (hand masks):   python evaluate_folder.py --project "C:\path\to\anemia-ai"
+Evaluate (auto segment): python evaluate_folder.py --project "C:\path\to\anemia-ai" --masks auto
+Other threshold:         add --thr 0.4
+One photo:               python predict.py photo.jpg --save-overlay out.jpg      (add --thr 0.5 to change)
+Retrain models:          python train.py --project "C:\path\to\anemia-ai"
+Keep the old anemia-ai folder where it is.
